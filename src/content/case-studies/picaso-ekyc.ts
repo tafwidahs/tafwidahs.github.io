@@ -102,7 +102,7 @@ const picasoEkyc: CaseStudy = {
           children: [
             {
               type: "figure",
-              src: "/cases/ekyc-landing.png",
+              src: "/cases/ekyc-landing.webp",
               width: 1242,
               height: 700,
               alt: "Picaso landing page offering a computer vision API",
@@ -110,7 +110,7 @@ const picasoEkyc: CaseStudy = {
             },
             {
               type: "figure",
-              src: "/cases/ekyc-dashboard.png",
+              src: "/cases/ekyc-dashboard.webp",
               width: 775,
               height: 426,
               alt: "Developer dashboard with token management and API usage for OCR, face liveness and identity services",

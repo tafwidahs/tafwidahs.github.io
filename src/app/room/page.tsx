@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "My room",
   description:
     "Explore my pixel-art room: the bookshelf holds case studies, the photo and medal are about me, the computer lists skills and tools, the game station has side projects and the door is how to reach me.",
-  alternates: { canonical: "/room" },
+  alternates: { canonical: "/room/" },
 };
 
 export default function RoomPage() {

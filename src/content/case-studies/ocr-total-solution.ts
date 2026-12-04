@@ -102,7 +102,7 @@ const ocrTotalSolution: CaseStudy = {
           children: [
             {
               type: "figure",
-              src: "/cases/ocr-screening.png",
+              src: "/cases/ocr-screening.webp",
               width: 768,
               height: 538,
               alt: "Screening screen: a list of candidates with their document status, and a dialog to set requirements such as university, major, GPA and age",
@@ -110,7 +110,7 @@ const ocrTotalSolution: CaseStudy = {
             },
             {
               type: "figure",
-              src: "/cases/ocr-analytics.png",
+              src: "/cases/ocr-analytics.webp",
               width: 811,
               height: 410,
               alt: "Analytics dashboard with applicant demographics and shortlisted versus rejected candidates",

@@ -75,7 +75,7 @@ export default function ShelfContent({ inRoom = false }: { inRoom?: boolean }) {
         {inRoom && (
           // a plain link so the full page always loads, even though the URL already matches
           // eslint-disable-next-line @next/next/no-html-link-for-pages
-          <a href="/case-studies" className="text-[15px] font-semibold no-underline">
+          <a href="/case-studies/" className="text-[15px] font-semibold no-underline">
             Open as a full page →
           </a>
         )}

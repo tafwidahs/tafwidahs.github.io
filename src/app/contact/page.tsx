@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Get in touch",
   description:
     "Open to Product, Data, Technical and AI Product Manager roles, remote-friendly. Reach me by email or on LinkedIn.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

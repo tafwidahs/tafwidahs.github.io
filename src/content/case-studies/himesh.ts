@@ -75,7 +75,7 @@ const himesh: CaseStudy = {
         {
           type: "figure",
           framed: true,
-          src: "/cases/himesh-user-flow.png",
+          src: "/cases/himesh-user-flow.webp",
           width: 1344,
           height: 1032,
           alt: "User flow: engineers add parts, review the datasheet extraction and approve them; users go from requirements chat to BoM, schematic, PCB layout and board files, using only approved parts",
@@ -198,7 +198,7 @@ const himesh: CaseStudy = {
             },
             {
               type: "figure",
-              src: "/cases/himesh-parts-library.png",
+              src: "/cases/himesh-parts-library.webp",
               width: 2392,
               height: 1514,
               alt: "Parts library list showing parts with category, lifecycle, approval status and review progress",

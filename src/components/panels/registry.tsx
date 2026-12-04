@@ -42,5 +42,11 @@ export const PANELS: Record<PanelKey, PanelDef> = {
   },
 };
 
+/** "/about/" and "/about" are the same page (the static export uses trailing slashes). */
+export const normPath = (path: string) => path.replace(/\/+$/, "") || "/";
+
+/** The URL form the static export serves, with a trailing slash. */
+export const slashPath = (path: string) => (normPath(path) === "/" ? "/" : `${normPath(path)}/`);
+
 export const panelForPath = (path: string): PanelKey | null =>
-  (Object.values(PANELS).find((p) => p.href === path)?.key as PanelKey | undefined) ?? null;
+  (Object.values(PANELS).find((p) => p.href === normPath(path))?.key as PanelKey | undefined) ?? null;

@@ -20,8 +20,8 @@ const pixelify = Pixelify_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tafwida H. Suryawan | Product manager for data and AI products",
-    template: "%s | Tafwida H. Suryawan",
+    default: "Tafwida HS | Product manager for data and AI products",
+    template: "%s | Tafwida HS",
   },
   description:
     "Portfolio of Tafwida Hesaputra Suryawan, a product manager for data and AI products with 8 years across fintech, telco, EV and B2B.",

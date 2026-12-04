@@ -26,8 +26,16 @@ In case study files, wrap words in `**double asterisks**` to make them bold.
 ## Images
 
 - `public/pixel/` holds the lossless pixel art (room, cat sprites, portrait). It is served as the original PNG.
-- `public/cases/` holds screenshots. `next/image` serves them as AVIF/WebP at the right size.
+- `public/cases/` holds screenshots as WebP (max 1600 px wide). GitHub Pages has no image server, so convert new screenshots to WebP before adding them.
+
+## Deploy (GitHub Pages)
+
+The site is a static export (`npm run build` writes it to `out/`). Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to https://tafwidahs.github.io.
+
+One-time setup: in the repo on GitHub, go to Settings > Pages and set Source to "GitHub Actions".
+
+To preview the export locally: `npm run build` then `npx serve out`.
 
 ## Environment
 
-Set `NEXT_PUBLIC_SITE_URL` (for example `https://yourdomain.com`) in Vercel once you have a custom domain. It is used for the sitemap, robots.txt and social previews. Without it, the Vercel production URL is used.
+`NEXT_PUBLIC_SITE_URL` sets the public URL used for the sitemap, robots.txt and social previews. It defaults to `https://tafwidahs.github.io`. Change it in the workflow if you add a custom domain.

@@ -35,7 +35,7 @@ export default function Cartridges({ size = "page" }: { size?: "panel" | "page" 
       <article className="flex flex-col border-4 border-wood bg-white shadow-[6px_6px_0_#D9C9B0]">
         <CartridgeHead label="CARTRIDGE 01 · WEB" />
         <Image
-          src="/cases/stock-watcher.png"
+          src="/cases/stock-watcher.webp"
           alt="IHSG Stock Watcher home page: Indonesian stocks, explained by agents"
           width={1070}
           height={388}

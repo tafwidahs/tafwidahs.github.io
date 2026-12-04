@@ -53,10 +53,7 @@ export default function Nav({ width = "site" }: { width?: "site" | "case" }) {
           >
             T
           </span>
-          <span className="hd text-[16px] font-semibold md:text-[17px]">
-            <span className="md:hidden">Tafwida H. S.</span>
-            <span className="hidden md:inline">Tafwida H. Suryawan</span>
-          </span>
+          <span className="hd text-[16px] font-semibold md:text-[17px]">Tafwida HS</span>
         </Link>
 
         <div className="hidden items-center gap-[26px] text-[15px] font-medium md:flex">

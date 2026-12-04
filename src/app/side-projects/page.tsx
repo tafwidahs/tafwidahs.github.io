@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Side projects",
   description:
     "Small products I design and ship myself: IHSG Stock Watcher, Indonesian stocks explained by AI agents, and a habit focus timer.",
-  alternates: { canonical: "/side-projects" },
+  alternates: { canonical: "/side-projects/" },
 };
 
 export default function SideProjectsPage() {

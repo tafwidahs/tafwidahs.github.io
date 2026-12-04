@@ -129,7 +129,7 @@ const lmeshPlatform: CaseStudy = {
           children: [
             {
               type: "figure",
-              src: "/cases/lmesh-overview.png",
+              src: "/cases/lmesh-overview.webp",
               width: 2592,
               height: 2340,
               alt: "Overview page: at-a-glance counts, upcoming deadlines in four cards, and a roadmap calendar with one bar per project",
@@ -142,7 +142,7 @@ const lmeshPlatform: CaseStudy = {
               children: [
                 {
                   type: "figure",
-                  src: "/cases/lmesh-project-summary.png",
+                  src: "/cases/lmesh-project-summary.webp",
                   width: 2592,
                   height: 1910,
                   alt: "Project page summary tab with stage stepper, current sprint, project time, next deadline and open questions",
@@ -150,7 +150,7 @@ const lmeshPlatform: CaseStudy = {
                 },
                 {
                   type: "figure",
-                  src: "/cases/lmesh-questions.png",
+                  src: "/cases/lmesh-questions.webp",
                   width: 2592,
                   height: 1820,
                   alt: "Questions tab listing questions with status Open, Raised to client or Answered, and a detail panel",

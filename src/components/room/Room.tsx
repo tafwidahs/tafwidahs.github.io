@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import PanelFrame from "@/components/panels/PanelFrame";
-import { PANELS, panelForPath, type PanelKey } from "@/components/panels/registry";
+import { PANELS, normPath, panelForPath, slashPath, type PanelKey } from "@/components/panels/registry";
 
 type Hotspot = {
   key: PanelKey;
@@ -82,7 +82,7 @@ export default function Room({ basePath, priority = false }: { basePath: string;
   // Arriving back on a pushed panel URL (back/forward after leaving the page) reopens it.
   useEffect(() => {
     const key = panelForPath(window.location.pathname);
-    if (key && window.location.pathname !== basePath) {
+    if (key && normPath(window.location.pathname) !== normPath(basePath)) {
       pushed.current = Boolean(window.history.state?.roomPanel);
       setOpen(key);
     }
@@ -92,7 +92,7 @@ export default function Room({ basePath, priority = false }: { basePath: string;
   useEffect(() => {
     const onPop = () => {
       const path = window.location.pathname;
-      if (path === basePath) {
+      if (normPath(path) === normPath(basePath)) {
         pushed.current = false;
         setOpen(null);
       } else {
@@ -110,7 +110,7 @@ export default function Room({ basePath, priority = false }: { basePath: string;
 
   const openPanel = useCallback((key: PanelKey, from: HTMLElement) => {
     returnTo.current = from;
-    window.history.pushState({ roomPanel: key }, "", PANELS[key].href);
+    window.history.pushState({ roomPanel: key }, "", slashPath(PANELS[key].href));
     pushed.current = true;
     setActive(null);
     setOpen(key);
@@ -120,7 +120,7 @@ export default function Room({ basePath, priority = false }: { basePath: string;
     if (pushed.current) {
       window.history.back(); // popstate closes the panel
     } else {
-      window.history.replaceState(window.history.state, "", basePath);
+      window.history.replaceState(window.history.state, "", slashPath(basePath));
       setOpen(null);
     }
   }, [basePath]);
@@ -190,7 +190,7 @@ export default function Room({ basePath, priority = false }: { basePath: string;
             ref={(el) => {
               hotspotRefs.current[h.key] = el;
             }}
-            href={PANELS[h.key].href}
+            href={slashPath(PANELS[h.key].href)}
             aria-label={h.aria}
             className={`obj ${active === h.key ? "is-active" : ""}`}
             style={{

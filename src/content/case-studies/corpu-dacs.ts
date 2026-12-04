@@ -101,7 +101,7 @@ const corpuDacs: CaseStudy = {
           children: [
             {
               type: "figure",
-              src: "/cases/corpu-dacs-performance.png",
+              src: "/cases/corpu-dacs-performance.webp",
               width: 974,
               height: 582,
               alt: "Performance dashboard with training scores, training by category and planned versus realised training",
