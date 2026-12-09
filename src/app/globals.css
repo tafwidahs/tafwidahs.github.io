@@ -184,7 +184,7 @@ img { max-width: 100%; }
   transform: translate(-50%, -50%); image-rendering: pixelated; filter: brightness(.45) saturate(.8);
 }
 .overlay-bg::after { content: ""; position: absolute; inset: 0; background: rgba(20, 14, 10, .35); }
-.overlay-inner { position: relative; min-height: 100%; display: flex; justify-content: center; align-items: flex-start; padding: 56px 24px; box-sizing: border-box; }
+.overlay-inner { position: relative; min-height: 100%; display: flex; justify-content: center; align-items: flex-start; padding: clamp(16px, 4vh, 56px) 24px; box-sizing: border-box; }
 .overlay-inner .panel { animation: panelin .18s ease-out; }
 @keyframes panelin { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .overlay-inner .panel { animation: none; } }

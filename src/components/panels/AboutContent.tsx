@@ -9,23 +9,19 @@ const EXPERIENCE = [
   { org: "TOPPAN Ecquaria", role: "Machine Learning Engineer", years: "2018 – 2019" },
 ];
 
-const BOXES: { title: string; items: { name: string; detail: string }[] }[] = [
-  { title: "Education", items: [{ name: "Bandung Institute of Technology", detail: "BSc Electrical Engineering · 2014–2018" }] },
-  {
-    title: "Certificates",
-    items: [
-      { name: "Professional Scrum Product Owner I", detail: "Scrum.org" },
-      { name: "Product Analytics", detail: "Product School" },
-    ],
-  },
-  {
-    title: "Awards",
-    items: [
-      { name: "UI/UX & PM Stream Awardee", detail: "Telkomathon 2021" },
-      { name: "Finalist, Tech Titans League", detail: "Telkomsel 2021" },
-      { name: "3rd, Data Analyst Workshop", detail: "Tokopedia 2020" },
-    ],
-  },
+const CERTIFICATES = [
+  { name: "Professional Scrum Product Owner I", detail: "Scrum.org" },
+  { name: "Product Analytics", detail: "Product School" },
+];
+
+// Listed top to bottom, then left to right (grid-auto-flow: column), as in the design.
+const AWARDS = [
+  { name: "UI/UX & PM Stream Awardee", detail: "Telkomathon 2021" },
+  { name: "Finalist, Tech Titans League", detail: "Telkomsel 2021" },
+  { name: "3rd, Data Analyst Workshop", detail: "Tokopedia 2020" },
+  { name: "Best Engineering Research", detail: "EEDays ITB 2018" },
+  { name: "Top 9 finalist", detail: "L'Oréal Brandstorm 2018" },
+  { name: "Top 12 finalist", detail: "Nescafé Kickstart 2018" },
 ];
 
 const PUBLICATIONS = [
@@ -42,13 +38,16 @@ function Item({ name, detail }: { name: string; detail: string }) {
   );
 }
 
+const BOX = "flex flex-col gap-[10px] border-2 border-paper bg-white px-4 py-[14px]";
+const LABEL = "px m-0 text-[15px] font-medium text-brown";
+
 export default function AboutContent({ inRoom = false }: { inRoom?: boolean }) {
   const H = inRoom ? "h3" : "h2";
   return (
     <>
-      <div className="grid items-start gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative flex h-[220px] w-[200px] items-end justify-center border-4 border-[#C89B5B] bg-wood-mid">
+      <div className="grid items-stretch gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
+        <div className="flex flex-col gap-3 max-sm:items-center">
+          <div className="relative flex h-[220px] w-[200px] flex-none items-end justify-center border-4 border-[#C89B5B] bg-wood-mid">
             <Image
               src="/pixel/portrait.png"
               alt="Pixel portrait of me"
@@ -62,16 +61,21 @@ export default function AboutContent({ inRoom = false }: { inRoom?: boolean }) {
               className="absolute -right-[14px] -top-[14px] h-[34px] w-[34px] rounded-full border-[3px] border-wood bg-[#E5B33B] shadow-[inset_-4px_-4px_0_#C98B1E]"
             />
           </div>
-          <p className="px m-0 text-center text-[14px] text-brown">Hi, I&apos;m Tafwida</p>
+          <div className="mt-auto flex flex-col gap-1 max-sm:self-stretch">
+            <H className={`${LABEL} mb-1`}>Education</H>
+            <p className="m-0 text-[14px] font-semibold leading-[1.35] max-md:text-[16px]">Bandung Institute of Technology</p>
+            <p className="p !text-[13px]">BSc Electrical Engineering</p>
+            <p className="p !text-[13px]">3.51/4.00</p>
+          </div>
         </div>
         <div className="flex flex-col gap-[14px]">
           <p className="p !text-ink-2">
-            Product manager with 8 years across fintech, telco, EV and B2B. Most of my work sits where operations meet
-            data and AI: reconciliation, partner data, AI APIs and AI-designed hardware. Outside work I build small apps,
-            with my grey cat nearby.
+            Hi, I&apos;m Tafwida! Product manager with 8 years across fintech, telco, EV and B2B. Most of my work sits
+            where operations meet data and AI: reconciliation, partner data, AI APIs and AI-designed hardware. Outside work
+            I build small apps, with my grey cat nearby.
           </p>
           <div className="border-2 border-paper bg-white px-4 pb-2 pt-[6px]">
-            <H className="px my-2 text-[15px] font-medium text-brown">Experience</H>
+            <H className={`${LABEL} my-2`}>Experience</H>
             <dl className="m-0">
               {EXPERIENCE.map((e) => (
                 <div
@@ -88,29 +92,31 @@ export default function AboutContent({ inRoom = false }: { inRoom?: boolean }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 max-md:grid-cols-2 grid-1-sm">
-        {BOXES.map((b) => (
-          <div key={b.title} className="flex flex-col gap-[10px] border-2 border-paper bg-white px-4 py-[14px]">
-            <H className="px m-0 text-[15px] font-medium text-brown">{b.title}</H>
-            {b.items.map((i) => (
+      <div className="grid items-stretch gap-3 sm:grid-cols-3">
+        <div className={BOX}>
+          <H className={LABEL}>Certificates</H>
+          {CERTIFICATES.map((i) => (
+            <Item key={i.name} {...i} />
+          ))}
+        </div>
+        <div className={`${BOX} sm:col-span-2`}>
+          <H className={LABEL}>Awards</H>
+          <div className="grid gap-x-6 gap-y-[10px] sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3 lg:grid-cols-3 lg:grid-rows-2">
+            {AWARDS.map((i) => (
               <Item key={i.name} {...i} />
             ))}
           </div>
-        ))}
+        </div>
       </div>
 
-      <div className="flex flex-col gap-[10px] border-2 border-paper bg-white px-4 py-[14px]">
-        <H className="px m-0 text-[15px] font-medium text-brown">Publications · 2 international papers in machine learning</H>
+      <div className={BOX}>
+        <H className={LABEL}>Publications · 2 international papers in machine learning</H>
         <div className="grid grid-cols-2 gap-[14px] grid-1-sm">
           {PUBLICATIONS.map((i) => (
             <Item key={i.name} {...i} />
           ))}
         </div>
       </div>
-
-      <p className="p !text-[13px] !text-muted">
-        More awards: Best Engineering Research, EEDays ITB 2018 · Top 9, L&apos;Oréal Brandstorm 2018
-      </p>
     </>
   );
 }
