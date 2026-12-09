@@ -167,6 +167,33 @@ export default function Room({ basePath, priority = false }: { basePath: string;
     };
   }, [open, close]);
 
+  // Desktop: a room panel never scrolls. If it is still taller than the window after the compact
+  // spacing in globals.css, shrink it to fit (down to 70%; below that, scrolling is kinder than tiny text).
+  const [fit, setFit] = useState<{ scale: number; lost: number } | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    const inner = dialog?.parentElement;
+    if (!dialog || !inner) return;
+    const measure = () => {
+      if (window.innerWidth < 768) return setFit(null);
+      const cs = getComputedStyle(inner);
+      const avail = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const h = dialog.offsetHeight; // layout height, not affected by the transform
+      const scale = Math.min(1, avail / h);
+      setFit(scale >= 0.7 ? { scale, lost: h * (1 - scale) } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(dialog);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      setFit(null);
+    };
+  }, [open]);
+
   const onHotspotClick = (e: MouseEvent<HTMLAnchorElement>, key: PanelKey) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // let new-tab clicks through
     e.preventDefault();
@@ -220,7 +247,7 @@ export default function Room({ basePath, priority = false }: { basePath: string;
       {mounted &&
         panel &&
         createPortal(
-          <div className="overlay" role="presentation" onClick={(e) => e.target === e.currentTarget && close()}>
+          <div className={`overlay ${fit ? "overlay-fit" : ""}`} role="presentation" onClick={(e) => e.target === e.currentTarget && close()}>
             <div className="overlay-bg" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/pixel/room.png" alt="" width={960} height={640} />
@@ -230,7 +257,19 @@ export default function Room({ basePath, priority = false }: { basePath: string;
               onClick={(e) => e.target === e.currentTarget && close()}
               role="presentation"
             >
-              <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`panel-${panel.key}-title`} className="w-full" style={{ maxWidth: panel.maxWidth }}>
+              <div
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={`panel-${panel.key}-title`}
+                className="w-full"
+                style={{
+                  maxWidth: panel.maxWidth,
+                  ...(fit && fit.scale < 1
+                    ? { transform: `scale(${fit.scale})`, transformOrigin: "top center", marginBottom: -fit.lost }
+                    : null),
+                }}
+              >
                 <PanelFrame
                   kicker={panel.kicker}
                   title={panel.title}

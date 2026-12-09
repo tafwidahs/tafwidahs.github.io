@@ -220,3 +220,32 @@ img { max-width: 100%; }
   .p, .body-sm { font-size: 16px !important; }
 }
 }
+
+/* About panel in the room: tighter spacing on laptop-height screens so it fits without scrolling.
+   Unlayered on purpose, so it wins over the Tailwind spacing utilities it adjusts. */
+@media (min-width: 768px) and (max-height: 899px) {
+  .overlay-inner:has(.about-top) { padding-top: clamp(12px, 2vh, 56px); padding-bottom: clamp(12px, 2vh, 56px); }
+  .overlay .panel:has(.about-top) .panel-head { padding-top: 10px; padding-bottom: 10px; }
+  .overlay .panel:has(.about-top) .panel-body { padding: 16px 24px 18px; gap: 12px; }
+  .overlay .about-right { gap: 10px; }
+  .overlay .about-row { padding-top: 5px; padding-bottom: 5px; }
+  .overlay .about-box { padding-top: 10px; padding-bottom: 10px; }
+  .overlay .about-portrait { height: 196px; }
+  .overlay .about-portrait-img { width: 128px; }
+}
+@media (min-width: 768px) and (max-height: 779px) {
+  .overlay-inner:has(.about-top) { padding-top: 8px; padding-bottom: 8px; }
+  .overlay .panel:has(.about-top) .panel-head { padding-top: 8px; padding-bottom: 8px; }
+  .overlay .panel:has(.about-top) .panel-head h2 { font-size: 22px; }
+  .overlay .panel:has(.about-top) .panel-body { padding: 12px 24px 14px; gap: 10px; }
+  .overlay .about-top { gap: 20px; }
+  .overlay .about-row { padding-top: 3px; padding-bottom: 3px; }
+  .overlay .about-box { padding-top: 8px; padding-bottom: 8px; gap: 8px; }
+  .overlay .about-portrait { height: 180px; }
+  .overlay .about-portrait-img { width: 116px; margin-bottom: 8px; }
+}
+
+/* desktop: the panel fits the window (see Room.tsx), so the overlay itself never scrolls */
+@media (min-width: 768px) {
+  .overlay.overlay-fit { overflow: hidden; }
+}

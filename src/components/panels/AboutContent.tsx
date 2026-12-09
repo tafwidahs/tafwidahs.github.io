@@ -38,23 +38,23 @@ function Item({ name, detail }: { name: string; detail: string }) {
   );
 }
 
-const BOX = "flex flex-col gap-[10px] border-2 border-paper bg-white px-4 py-[14px]";
+const BOX = "about-box flex flex-col gap-[10px] border-2 border-paper bg-white px-4 py-[14px]";
 const LABEL = "px m-0 text-[15px] font-medium text-brown";
 
 export default function AboutContent({ inRoom = false }: { inRoom?: boolean }) {
   const H = inRoom ? "h3" : "h2";
   return (
     <>
-      <div className="grid items-stretch gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
+      <div className="about-top grid items-stretch gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
         <div className="flex flex-col gap-3 max-sm:items-center">
-          <div className="relative flex h-[220px] w-[200px] flex-none items-end justify-center border-4 border-[#C89B5B] bg-wood-mid">
+          <div className="about-portrait relative flex h-[220px] w-[200px] flex-none items-end justify-center border-4 border-[#C89B5B] bg-wood-mid">
             <Image
               src="/pixel/portrait.png"
               alt="Pixel portrait of me"
               width={192}
               height={280}
               unoptimized
-              className="pixelated mb-[10px] h-auto w-[144px]"
+              className="about-portrait-img pixelated mb-[10px] h-auto w-[144px]"
             />
             <span
               aria-hidden="true"
@@ -68,19 +68,19 @@ export default function AboutContent({ inRoom = false }: { inRoom?: boolean }) {
             <p className="p !text-[13px]">3.51/4.00</p>
           </div>
         </div>
-        <div className="flex flex-col gap-[14px]">
+        <div className="about-right flex flex-col gap-[14px]">
           <p className="p !text-ink-2">
             Hi, I&apos;m Tafwida! Product manager with 8 years across fintech, telco, EV and B2B. Most of my work sits
             where operations meet data and AI: reconciliation, partner data, AI APIs and AI-designed hardware. Outside work
             I build small apps, with my grey cat nearby.
           </p>
-          <div className="border-2 border-paper bg-white px-4 pb-2 pt-[6px]">
+          <div className="flex-1 border-2 border-paper bg-white px-4 pb-2 pt-[6px]">
             <H className={`${LABEL} my-2`}>Experience</H>
             <dl className="m-0">
               {EXPERIENCE.map((e) => (
                 <div
                   key={e.org}
-                  className="grid grid-cols-[150px_minmax(0,1fr)_100px] gap-3 border-t-2 border-dashed border-paper py-2 text-[14px] leading-[1.3] max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-1 max-sm:text-[16px]"
+                  className="about-row grid grid-cols-[150px_minmax(0,1fr)_100px] gap-3 border-t-2 border-dashed border-paper py-2 text-[14px] leading-[1.3] max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-1 max-sm:text-[16px]"
                 >
                   <dt className="font-semibold">{e.org}</dt>
                   <dd className="m-0 text-body max-sm:order-3 max-sm:col-span-2">{e.role}</dd>
